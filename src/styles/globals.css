@@ -1,0 +1,510 @@
+/*
+ * Manna Projects — global stylesheet (Tailwind CSS v4).
+ *
+ * Design tokens live in the @theme block below (ARCHITECTURE.md §4) and are
+ * exposed both as Tailwind utilities (bg-brand, text-text-2, border-border,
+ * bg-status-open, rounded-control, shadow-popover …) and as plain CSS custom
+ * properties (var(--color-brand)) for inline styles and SVG.
+ *
+ * Dark mode: `<html data-theme="dark">` re-assigns the token values, so every
+ * token-based utility flips automatically. The `dark:` variant exists for the
+ * rare per-element tweak.
+ */
+@import "tailwindcss";
+@import "./print.css" print;
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme static {
+  /* ---------- typography ---------- */
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* ClickUp density: 13.5px base, 14px sidebar, 12.5px meta, 11.5px micro. */
+  --text-2xs: 10px;
+  --text-2xs--line-height: 14px;
+  --text-xs: 11.5px;
+  --text-xs--line-height: 16px;
+  --text-sm: 12.5px;
+  --text-sm--line-height: 18px;
+  --text-base: 13.5px;
+  --text-base--line-height: 20px;
+  --text-md: 14px;
+  --text-md--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 24px;
+  --text-xl: 18px;
+  --text-xl--line-height: 26px;
+  --text-2xl: 22px;
+  --text-2xl--line-height: 28px;
+  --text-3xl: 28px;
+  --text-3xl--line-height: 34px;
+
+  /* ---------- brand ---------- */
+  --color-brand: #7b68ee;
+  --color-brand-hover: #6c5ce7;
+  --color-brand-soft: #efecfd;
+  --color-brand-fg: #ffffff;
+
+  /* ---------- surfaces ---------- */
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f7f8f9;
+  --color-bg-hover: #f1f2f4;
+  --color-bg-active: #e9ebef;
+  --color-bg-elevated: #ffffff;
+  --color-bg-sidebar: #ffffff;
+  --color-overlay: rgb(17 19 26 / 0.45);
+  --color-tooltip: #292d34;
+  --color-tooltip-fg: #ffffff;
+
+  /* ---------- borders ---------- */
+  --color-border: #e6e9ef;
+  --color-border-strong: #d5d9e2;
+  --color-border-focus: #7b68ee;
+
+  /* ---------- text ---------- */
+  --color-text: #292d34;
+  --color-text-2: #656f7d;
+  --color-text-3: #87909e;
+  --color-text-inverse: #ffffff;
+
+  /* ---------- task status ---------- */
+  --color-status-open: #87909e;
+  --color-status-working: #4194f6;
+  --color-status-review: #f9a825;
+  --color-status-overdue: #e8384f;
+  --color-status-completed: #6bc950;
+  --color-status-cancelled: #b5bcc2;
+
+  /* ---------- task priority (flag tint) ---------- */
+  --color-priority-urgent: #f50000;
+  --color-priority-high: #ffcc00;
+  --color-priority-medium: #6fddff;
+  --color-priority-low: #d8d8d8;
+
+  /* ---------- semantic ---------- */
+  --color-success: #6bc950;
+  --color-success-fg: #2e7d1f;
+  --color-warning: #f9a825;
+  --color-warning-fg: #9a5b00;
+  --color-danger: #e8384f;
+  --color-danger-hover: #d12e43;
+  --color-danger-fg: #b8233a;
+  --color-info: #4194f6;
+  --color-info-fg: #1f66c2;
+
+  /* ---------- radii ---------- */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-control: 6px;
+  --radius-card: 10px;
+
+  /* ---------- layout metrics ---------- */
+  --spacing-row: 36px;
+  --spacing-row-sm: 32px;
+  --spacing-sidebar: 260px;
+  --spacing-rail: 56px;
+  --spacing-topbar: 48px;
+  --container-dialog-sm: 420px;
+  --container-dialog-md: 560px;
+  --container-dialog-lg: 760px;
+  --container-dialog-xl: 1100px;
+
+  /* ---------- shadows ---------- */
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(16 24 40 / 0.08), 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-md: 0 4px 12px rgb(16 24 40 / 0.1), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-lg: 0 12px 32px rgb(16 24 40 / 0.14), 0 2px 6px rgb(16 24 40 / 0.06);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-popover: 0 8px 24px rgb(16 24 40 / 0.12), 0 0 0 1px rgb(16 24 40 / 0.04);
+  --shadow-modal: 0 24px 64px rgb(16 24 40 / 0.22), 0 0 0 1px rgb(16 24 40 / 0.05);
+
+  /* ---------- motion ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-fade-in: fade-in 120ms ease-out;
+  --animate-fade-out: fade-out 100ms ease-in;
+  --animate-scale-in: scale-in 130ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-scale-out: scale-out 100ms ease-in;
+  --animate-slide-up-fade: slide-up-fade 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-down-fade: slide-down-fade 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-left-fade: slide-left-fade 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-right-fade: slide-right-fade 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-indeterminate: indeterminate 1.2s ease-in-out infinite;
+  --animate-dialog-in: dialog-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-dialog-out: dialog-out 110ms ease-in;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes scale-out {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.97); }
+  }
+  @keyframes slide-up-fade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-down-fade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-left-fade {
+    from { opacity: 0; transform: translateX(4px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slide-right-fade {
+    from { opacity: 0; transform: translateX(-4px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes indeterminate {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(300%); }
+  }
+  /* Dialogs are centred with the `translate` property (Tailwind v4), which
+     composes with `transform` — so these only animate scale + opacity. */
+  @keyframes dialog-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes dialog-out {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.98); }
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Dark theme: re-assign tokens (utilities and var() consumers follow).    */
+/* ---------------------------------------------------------------------- */
+@layer base {
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-brand: #8b7cf2;
+    --color-brand-hover: #9c8ff5;
+    --color-brand-soft: #2f2b50;
+    --color-brand-fg: #ffffff;
+
+    --color-bg: #1f2128;
+    --color-bg-subtle: #262930;
+    --color-bg-hover: #2d3139;
+    --color-bg-active: #353a44;
+    --color-bg-elevated: #262930;
+    --color-bg-sidebar: #1b1d23;
+    --color-overlay: rgb(0 0 0 / 0.6);
+    --color-tooltip: #3b404c;
+    --color-tooltip-fg: #f3f4f6;
+
+    --color-border: #343841;
+    --color-border-strong: #444a56;
+    --color-border-focus: #8b7cf2;
+
+    --color-text: #e6e8ec;
+    --color-text-2: #a3a9b5;
+    --color-text-3: #7f8694;
+    --color-text-inverse: #1f2128;
+
+    --color-success-fg: #8ad872;
+    --color-warning-fg: #f7c15c;
+    --color-danger-fg: #ff7585;
+    --color-info-fg: #7ab6ff;
+
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.35);
+    --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.35);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+    --shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.07);
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Base styles                                                             */
+/* ---------------------------------------------------------------------- */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    color-scheme: light;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+    overscroll-behavior-y: none;
+  }
+
+  strong,
+  b {
+    font-weight: 600;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  ::placeholder {
+    color: var(--color-text-3);
+    opacity: 1;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-brand) 25%, transparent);
+    color: inherit;
+  }
+
+  [data-theme="dark"] ::selection {
+    background-color: color-mix(in srgb, var(--color-brand) 40%, transparent);
+  }
+
+  /* Brand focus rings; only for keyboard focus. */
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Thin styled scrollbars (WebKit); Firefox handled via scrollbar-* above. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-3);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Printing helper: the cloned print root is invisible on screen. */
+  .print-root {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Components                                                              */
+/* ---------------------------------------------------------------------- */
+@layer components {
+  /* Rich text rendered from ERPNext (comments, notes) after lib/html sanitize(). */
+  .rich-text {
+    overflow-wrap: anywhere;
+  }
+  .rich-text > :first-child {
+    margin-top: 0;
+  }
+  .rich-text > :last-child {
+    margin-bottom: 0;
+  }
+  .rich-text p {
+    margin: 0 0 0.5em;
+  }
+  .rich-text ul,
+  .rich-text ol {
+    margin: 0 0 0.5em;
+    padding-left: 1.4em;
+  }
+  .rich-text ul {
+    list-style: disc;
+  }
+  .rich-text ol {
+    list-style: decimal;
+  }
+  .rich-text li + li {
+    margin-top: 0.15em;
+  }
+  .rich-text a {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .rich-text blockquote {
+    margin: 0 0 0.5em;
+    padding-left: 0.75em;
+    border-left: 3px solid var(--color-border-strong);
+    color: var(--color-text-2);
+  }
+  .rich-text code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-hover);
+  }
+  .rich-text pre {
+    margin: 0 0 0.5em;
+    padding: 0.6em 0.8em;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    overflow-x: auto;
+  }
+  .rich-text pre code {
+    padding: 0;
+    background: none;
+  }
+  .rich-text img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+  .rich-text table {
+    border-collapse: collapse;
+    margin: 0 0 0.5em;
+    font-size: 0.95em;
+  }
+  .rich-text th,
+  .rich-text td {
+    border: 1px solid var(--color-border);
+    padding: 0.25em 0.5em;
+    text-align: left;
+  }
+  .rich-text th {
+    background-color: var(--color-bg-subtle);
+    font-weight: 600;
+  }
+  .rich-text h1,
+  .rich-text h2,
+  .rich-text h3,
+  .rich-text h4 {
+    font-weight: 600;
+    margin: 0.6em 0 0.3em;
+    line-height: 1.3;
+  }
+  .rich-text h1 { font-size: 1.35em; }
+  .rich-text h2 { font-size: 1.2em; }
+  .rich-text h3 { font-size: 1.08em; }
+  .rich-text hr {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    margin: 0.75em 0;
+  }
+  .rich-text .mention {
+    display: inline;
+    color: var(--color-brand);
+    background-color: var(--color-brand-soft);
+    border-radius: var(--radius-sm);
+    padding: 0 0.25em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Sonner toasts inherit the app font. */
+  [data-sonner-toaster] {
+    font-family: var(--font-sans);
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Utilities                                                               */
+/* ---------------------------------------------------------------------- */
+
+/* Row hover treatment shared by list rows, table rows and tree items. */
+@utility row-hover {
+  transition: background-color 80ms ease-out;
+  &:hover {
+    background-color: var(--color-bg-hover);
+  }
+  &[data-selected="true"],
+  &[aria-selected="true"] {
+    background-color: var(--color-brand-soft);
+  }
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+/* Skeleton shimmer surface. */
+@utility skeleton-surface {
+  background-color: var(--color-bg-hover);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-bg) 60%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Hide scrollbars but keep scrolling (e.g. horizontal chip rails). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Tabular numerals for columns of numbers/dates. */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}

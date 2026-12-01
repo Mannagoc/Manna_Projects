@@ -1,0 +1,117 @@
+/*
+ * Print stylesheet — imported from globals.css with the `print` media
+ * condition, so every rule here applies only when printing / saving to PDF.
+ *
+ * Helpers:
+ *   .no-print / [data-no-print]   hide app chrome (sidebar, topbar, toolbars…)
+ *   .print-only                   show an element only in print
+ *   .page-break / .break-before   start a new page before the element
+ *   .break-after                  start a new page after the element
+ *   .avoid-break                  keep the element on a single page
+ *   .print-table                  bordered, compact report table
+ *   lib/print.ts printElement()   prints a single element (cloned into .print-root)
+ */
+
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+
+html,
+body {
+  height: auto !important;
+  overflow: visible !important;
+  background: white !important;
+  color: black !important;
+}
+
+body {
+  font-size: 11pt;
+  line-height: 1.4;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.no-print,
+[data-no-print],
+[data-sonner-toaster],
+[data-radix-popper-content-wrapper] {
+  display: none !important;
+}
+
+.print-only {
+  display: initial !important;
+}
+
+/* printElement(): everything except the cloned print root disappears. */
+body[data-printing] > *:not(.print-root) {
+  display: none !important;
+}
+
+.print-root {
+  display: block !important;
+  position: static;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Scroll containers must expand so nothing is clipped. */
+[data-radix-scroll-area-viewport],
+.overflow-auto,
+.overflow-y-auto,
+.overflow-hidden {
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.page-break,
+.break-before {
+  break-before: page;
+  page-break-before: always;
+}
+
+.break-after {
+  break-after: page;
+  page-break-after: always;
+}
+
+.avoid-break,
+tr,
+img,
+figure,
+svg {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+h1,
+h2,
+h3 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+}
+.print-table th,
+.print-table td {
+  border: 1px solid #c8ccd4;
+  padding: 3pt 5pt;
+  text-align: left;
+  vertical-align: top;
+}
+.print-table th {
+  background: #f1f2f4;
+  font-weight: 600;
+}
+.print-table thead {
+  display: table-header-group;
+}

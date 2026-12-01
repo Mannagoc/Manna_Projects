@@ -1,0 +1,300 @@
+/*
+ * FullCalendar v6 themed with the Manna design tokens (src/styles/globals.css).
+ * FullCalendar injects its own base stylesheet; everything here overrides it
+ * through the `--fc-*` custom properties and `.mp-calendar` scoped rules, so
+ * light and dark mode follow `<html data-theme>` automatically.
+ */
+.mp-calendar {
+  --fc-small-font-size: 0.9em;
+  --fc-page-bg-color: var(--color-bg);
+  --fc-neutral-bg-color: var(--color-bg-subtle);
+  --fc-neutral-text-color: var(--color-text-3);
+  --fc-border-color: var(--color-border);
+  --fc-button-text-color: var(--color-text);
+  --fc-button-bg-color: var(--color-bg-subtle);
+  --fc-button-border-color: var(--color-border);
+  --fc-button-hover-bg-color: var(--color-bg-hover);
+  --fc-button-hover-border-color: var(--color-border-strong);
+  --fc-button-active-bg-color: var(--color-brand);
+  --fc-button-active-border-color: var(--color-brand);
+  --fc-event-bg-color: var(--color-brand);
+  --fc-event-border-color: var(--color-brand);
+  --fc-event-text-color: var(--color-brand-fg);
+  --fc-event-selected-overlay-color: rgb(0 0 0 / 0.12);
+  --fc-more-link-bg-color: var(--color-bg-hover);
+  --fc-more-link-text-color: var(--color-text-2);
+  --fc-non-business-color: var(--color-bg-subtle);
+  --fc-highlight-color: var(--color-brand-soft);
+  --fc-today-bg-color: color-mix(in srgb, var(--color-brand) 7%, transparent);
+  --fc-now-indicator-color: var(--color-danger);
+  --fc-list-event-hover-bg-color: var(--color-bg-hover);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--color-text);
+}
+
+.mp-calendar .fc {
+  height: 100%;
+}
+
+/* ---------- toolbar (our Button look) ---------- */
+.mp-calendar .fc .fc-toolbar.fc-header-toolbar {
+  margin-bottom: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mp-calendar .fc .fc-toolbar-title {
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  font-weight: 600;
+  color: var(--color-text);
+}
+.mp-calendar .fc .fc-button {
+  height: 28px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 26px;
+  border-radius: var(--radius-control);
+  text-transform: none;
+  transition: background-color 100ms ease-out, border-color 100ms ease-out, color 100ms ease-out;
+}
+.mp-calendar .fc .fc-button:focus,
+.mp-calendar .fc .fc-button-primary:focus,
+.mp-calendar .fc .fc-button-primary:not(:disabled).fc-button-active:focus,
+.mp-calendar .fc .fc-button-primary:not(:disabled):active:focus {
+  box-shadow: none;
+}
+.mp-calendar .fc .fc-button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+.mp-calendar .fc .fc-button-primary:not(:disabled).fc-button-active,
+.mp-calendar .fc .fc-button-primary:not(:disabled):active {
+  color: var(--color-brand-fg);
+}
+.mp-calendar .fc .fc-button-primary:disabled {
+  opacity: 0.5;
+}
+.mp-calendar .fc .fc-button .fc-icon {
+  font-size: 1.15em;
+}
+.mp-calendar .fc .fc-tray-button::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: var(--color-text-3);
+  vertical-align: 1px;
+}
+.mp-calendar[data-tray-open] .fc .fc-tray-button {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+.mp-calendar[data-tray-open] .fc .fc-tray-button::before {
+  background: var(--color-brand);
+}
+
+/* ---------- grid ---------- */
+.mp-calendar .fc-theme-standard .fc-scrollgrid {
+  border-radius: var(--radius-card);
+  border-color: var(--color-border);
+}
+.mp-calendar .fc .fc-col-header-cell-cushion {
+  padding: 7px 4px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+}
+.mp-calendar .fc .fc-col-header-cell {
+  background: var(--color-bg-subtle);
+}
+.mp-calendar .fc .fc-daygrid-day-number {
+  padding: 4px 6px;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-2);
+}
+.mp-calendar .fc .fc-day-today .fc-daygrid-day-number {
+  margin: 2px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  font-weight: 600;
+}
+.mp-calendar .fc .fc-day-other .fc-daygrid-day-number {
+  color: var(--color-text-3);
+  opacity: 0.7;
+}
+.mp-calendar .fc .fc-day-sat:not(.fc-day-today),
+.mp-calendar .fc .fc-day-sun:not(.fc-day-today) {
+  background: color-mix(in srgb, var(--color-bg-subtle) 60%, transparent);
+}
+.mp-calendar .fc .fc-daygrid-day.fc-day-today {
+  background: var(--fc-today-bg-color);
+}
+.mp-calendar .fc .fc-highlight {
+  background: color-mix(in srgb, var(--color-brand) 14%, transparent);
+}
+.mp-calendar .fc a[data-navlink]:hover {
+  text-decoration: none;
+  color: var(--color-brand);
+}
+
+/* ---------- events ---------- */
+.mp-calendar .fc .fc-event {
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  line-height: 16px;
+  padding: 1px 5px;
+  border-width: 0;
+  cursor: pointer;
+  box-shadow: none;
+}
+.mp-calendar .fc .fc-event:focus::after,
+.mp-calendar .fc .fc-event-selected::after {
+  display: none;
+}
+.mp-calendar .fc .fc-event:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 1px;
+}
+.mp-calendar .fc .fc-event-title {
+  font-weight: 500;
+}
+.mp-calendar .fc .fc-event-time {
+  font-weight: 400;
+  opacity: 0.85;
+}
+.mp-calendar .fc .fc-daygrid-event-harness {
+  margin-top: 2px;
+}
+.mp-calendar .fc .fc-daygrid-block-event .fc-event-time,
+.mp-calendar .fc .fc-daygrid-block-event .fc-event-title {
+  padding: 0;
+}
+.mp-calendar .fc .fc-event.mp-task-closed {
+  opacity: 0.5;
+}
+.mp-calendar .fc .fc-event.mp-task-closed .fc-event-title {
+  text-decoration: line-through;
+}
+.mp-calendar .fc .fc-event.mp-task-overdue .fc-event-title::before {
+  content: '!';
+  display: inline-block;
+  margin-right: 4px;
+  font-weight: 700;
+}
+.mp-calendar .fc .fc-event.mp-meeting .fc-event-title::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 999px;
+  background: currentColor;
+  vertical-align: 2px;
+}
+.mp-calendar .fc .fc-event.mp-meeting-cancelled {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.mp-calendar .fc .fc-timegrid-event {
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+.mp-calendar .fc .fc-timegrid-event .fc-event-main {
+  padding: 2px 5px;
+}
+.mp-calendar .fc .fc-event-dragging,
+.mp-calendar .fc .fc-event-resizing {
+  box-shadow: var(--shadow-lg);
+}
+.mp-calendar .fc .fc-more-link {
+  font-size: var(--text-2xs);
+  padding: 1px 4px;
+  border-radius: var(--radius-xs);
+  color: var(--color-text-2);
+}
+.mp-calendar .fc .fc-more-link:hover {
+  background: var(--color-bg-hover);
+}
+
+/* ---------- time grid ---------- */
+.mp-calendar .fc .fc-timegrid-slot-label-cushion,
+.mp-calendar .fc .fc-timegrid-axis-cushion {
+  font-size: var(--text-2xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-3);
+}
+.mp-calendar .fc .fc-timegrid-slot {
+  height: 2em;
+}
+.mp-calendar .fc .fc-timegrid-now-indicator-line {
+  border-color: var(--color-danger);
+}
+.mp-calendar .fc .fc-timegrid-now-indicator-arrow {
+  border-color: var(--color-danger);
+  border-left-color: var(--color-danger);
+}
+
+/* ---------- list view ---------- */
+.mp-calendar .fc .fc-list {
+  border-radius: var(--radius-card);
+  border-color: var(--color-border);
+}
+.mp-calendar .fc .fc-list-day-cushion {
+  background: var(--color-bg-subtle);
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+}
+.mp-calendar .fc .fc-list-day-text,
+.mp-calendar .fc .fc-list-day-side-text {
+  font-weight: 600;
+}
+.mp-calendar .fc .fc-list-event td {
+  font-size: var(--text-sm);
+  padding: 6px 10px;
+}
+.mp-calendar .fc .fc-list-event-time {
+  color: var(--color-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.mp-calendar .fc .fc-list-event:hover td {
+  background: var(--color-bg-hover);
+}
+.mp-calendar .fc .fc-list-empty {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-3);
+  font-size: var(--text-sm);
+}
+
+/* ---------- "+N more" popover ---------- */
+.mp-calendar .fc .fc-popover {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-popover);
+  border-color: var(--color-border);
+  background: var(--color-bg-elevated);
+}
+.mp-calendar .fc .fc-popover-header {
+  background: var(--color-bg-subtle);
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+  padding: 4px 8px;
+}
+.mp-calendar .fc .fc-popover-body {
+  padding: 4px;
+}
+
+/* The mirror of a tray row being dragged over the calendar. */
+.fc-event-mirror[data-tray-task],
+.fc-event-dragging[data-tray-task] {
+  box-shadow: var(--shadow-lg);
+  opacity: 0.9;
+}
